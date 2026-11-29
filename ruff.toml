@@ -2,8 +2,9 @@
 #
 # Ruff ships a default rule set and that default has grown: version 0.16 turns on
 # roughly forty rule families, including security and timezone checks that fire on
-# code which is correct here. If nobody chose the gate, nobody can defend it the
-# day it goes red, so we list the rules we want.
+# code which is correct here. We list the rules we want instead, so a new ruff
+# release cannot switch on a check nobody chose, and when the Lint step fails,
+# the rule that fired is one of those below, with a note on what it catches.
 #
 # E4  imports          E7  statements, including `== None` and ambiguous names
 # E9  runtime errors   F   pyflakes: undefined names, unused imports and variables
