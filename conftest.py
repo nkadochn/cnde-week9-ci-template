@@ -1,7 +1,7 @@
 """Shared pytest configuration and fixtures.
 
-We keep this file at the repository root for two reasons, and both of them
-matter on the day a test suddenly stops being able to import anything.
+We keep this file at the repository root for two reasons: it makes ``src``
+importable, and it shares fixtures with every test file.
 
 Having it here is what puts the repository root on ``sys.path``, so
 ``from src.transform import ...`` resolves without you installing the package.

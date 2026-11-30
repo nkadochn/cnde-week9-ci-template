@@ -1,10 +1,10 @@
-# The lint gate, and we state it here rather than inheriting it.
+# The lint rules, listed here instead of taken from ruff's default set.
 #
 # Ruff ships a default rule set and that default has grown: version 0.16 turns on
 # roughly forty rule families, including security and timezone checks that fire on
-# code which is correct here. We list the rules we want instead, so a new ruff
-# release cannot switch on a check nobody chose, and when the Lint step fails,
-# the rule that fired is one of those below, with a note on what it catches.
+# code which is correct here. We list the rule families we want instead, so a
+# newer ruff does not add families we did not select, and when the Lint step
+# fails, the rule that fired belongs to a family below, with what it catches.
 #
 # E4  imports          E7  statements, including `== None` and ambiguous names
 # E9  runtime errors   F   pyflakes: undefined names, unused imports and variables

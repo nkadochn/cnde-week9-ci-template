@@ -2,14 +2,15 @@
 
 ### ADSP 31011 Cloud-Native Data Engineering · Nick Kadochnikov
 
-A working repository with a working pipeline in it. Push to it and a GitHub Actions
-runner checks out your code, installs the pinned dependencies, lints, runs the tests
-under coverage, and scores every function for change risk. Open a pull request and you
-get the same checks reporting on the pull request before anyone reads the diff.
+A small data pipeline, its tests and a CI workflow in one repository. Push to it and a
+GitHub Actions runner checks out your code, installs the pinned dependencies, lints, runs
+the tests under coverage, and scores every function for change risk. Open a pull request
+and you get the same checks reporting on the pull request before anyone reads the diff.
 
 In Week 9 you create a repository from this template and spend the session breaking,
-measuring and signing off on the pipeline. The layout below is also a good one to keep
-when you grow a pipeline of your own inside it.
+measuring and signing off on the pipeline. You can keep the layout below when you grow a
+pipeline of your own inside it, because the workflow and the tests already expect code in
+`src/`, tests in `tests/` and fixtures in `data/`.
 
 ## What is in here
 
@@ -21,20 +22,20 @@ tests/test_transform.py      pytest over transform.py, unit cases and fixture ch
 tests/test_order_metrics.py  the tests the same agent wrote for its own function
 tests/test_gold_signoff.py   the exact numbers a person owns and signs off on
 conftest.py                  the fixture loader, and what makes `src` importable
-data/fixture_orders.csv      20 rows, authored here on purpose
+data/fixture_orders.csv      20 rows written by hand, with the mess the tests look for
 tools/crap.py                the CRAP score: complexity and coverage in one number
 notebooks/                   where your notebooks go
 AGENTS.md                    the rules a coding agent follows in this repository
 pyproject.toml               settings for coverage and mutmut
 requirements.txt             exact versions of the packages we chose
-ruff.toml                    the lint rules, chosen rather than inherited
+ruff.toml                    the lint rule families we chose, instead of ruff's default set
 ```
 
 ## The functions, and why these
 
 `src/transform.py` has `clean_country_code`, `extended_price` and `fiscal_quarter` in
-it, and a fourth function built from those three. The first three are small
-deliberately, and each one is a defect you have already met in this course:
+it, and a fourth function built from those three. Each of the first three is small, so
+that it isolates one defect you have already met in this course:
 
 - **`clean_country_code`** strips whitespace and folds case. Skip it and a group-by
   reports `us`, `US ` and `US` as three countries. Nothing errors.
@@ -89,11 +90,11 @@ mutmut results
   pipeline assumes, mess included.
 - **Sign-off tests** in `tests/test_gold_signoff.py` hold numbers worked out by hand
   from the fixture and the business rule, before anybody ran the code. A test written
-  from the code can share the code's misunderstanding of the task. A number worked
-  out from the data cannot. You own this file, and `AGENTS.md` tells an agent never to
-  edit it.
+  from the code can share the code's misunderstanding of the task, while these numbers
+  come from the data and the rule and do not depend on the code at all. You own this
+  file, and `AGENTS.md` tells an agent never to edit it.
 
-## The fixture is the data, and that is the rule
+## The tests read only the fixture
 
 `data/fixture_orders.csv` has twenty rows in it, written by hand, with the mess planted
 on purpose: whitespace around country codes, mixed case, a zero-quantity line, and
@@ -105,12 +106,14 @@ them, and that is the only download in the job. A test suite that downloads its 
 fails whenever the service it downloads from is down or slow, and once a pipeline
 fails a few times for reasons outside your code, nobody looks at it any more. When you
 test a pipeline of your own, write its small fixtures the same way, one per source,
-and plant the anomalies you want caught in them. Real data never enters the
-repository.
+and plant the anomalies you want caught in them. Keep real data out of the repository:
+it is too large to version, and anything you commit stays in the history even after
+you delete it.
 
 ## Growing your own pipeline in it
 
-Keep the layout and grow into it.
+Each part of the layout has a counterpart in a larger pipeline, so you can grow into it
+without changing the workflow:
 
 | Here | In a pipeline of your own |
 |---|---|
@@ -123,6 +126,7 @@ Keep the layout and grow into it.
 
 ## Before you write your first line
 
-Rename nothing yet. Push once, watch the run go green, and read the log from top to
-bottom. It tells you exactly what a runner does with your code: which machine, which
-Python, which packages, which commands, in order.
+Rename nothing yet, so that the first run checks the template exactly as it arrived.
+Push once, watch the run go green, and read the log from top to bottom. It tells you
+exactly what a runner does with your code: which machine, which Python, which packages,
+which commands, in order.

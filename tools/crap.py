@@ -1,7 +1,7 @@
 """Print the CRAP score of every function in src/, and fail above a threshold.
 
 CRAP is a 2007 metric by Alberto Savoia and Bob Evans, first called Change Risk
-Analysis and Prediction and later renamed Change Risk Anti-Patterns. For one
+Analysis and Predictions and later renamed Change Risk Anti-Patterns. For one
 function with cyclomatic complexity ``comp`` and test coverage ``cov`` (a
 fraction from 0 to 1):
 

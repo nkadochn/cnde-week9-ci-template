@@ -7,11 +7,11 @@ GitHub-hosted runner can grade the pipeline's logic in under a minute:
 2. Deterministic. The same arguments always produce the same value.
 3. Loud on bad input. If a function quietly returns something plausible for
    input it cannot handle, the defect surfaces in a Gold table three layers
-   later, where it is somebody else's problem.
+   later, far from the function that caused it.
 
-Your notebooks do the I/O and call these. We split it that way because it is
-what makes the pipeline testable at all, and it is the layout to keep when you
-grow a pipeline of your own in this repository.
+Your notebooks do the I/O and call these. With the I/O kept out, a test calls
+each function with plain arguments and needs no data source, and the same split
+works when you grow a pipeline of your own in this repository.
 """
 
 from __future__ import annotations
@@ -22,8 +22,8 @@ import pandas as pd
 
 # The fiscal year runs 1 October to 30 September, so October starts a new year.
 # It is the same fiscal year as the Austin court data in the lakehouse week. If
-# your project uses a calendar fiscal year, change it here and the tests will
-# tell you everywhere else it mattered.
+# your project uses a calendar fiscal year, change it here; the tests
+# that then fail show which expected values the change moved.
 FISCAL_YEAR_START_MONTH = 10
 
 
@@ -83,9 +83,9 @@ def fiscal_quarter(d: date) -> str:
     """Return the fiscal year and quarter of ``d`` as ``"FY25-Q3"``.
 
     We label the fiscal year by the calendar year it ends in, so October 2024
-    through September 2025 is all FY25. Every date in a warehouse gets this
-    treatment exactly once, in a date dimension. Do it once and no report has
-    to re-derive it and then disagree with another report.
+    through September 2025 is all FY25. A warehouse derives this once, in a date
+    dimension, so that no two reports compute the quarter separately and come
+    out different.
 
     Raises:
         TypeError: if ``d`` is not a :class:`datetime.date`.
@@ -119,7 +119,7 @@ def revenue_by_country_quarter(orders: pd.DataFrame) -> pd.DataFrame:
     Raises:
         KeyError: if a required column is missing.
         TypeError, ValueError: whatever the three functions raise for a bad row,
-            because one bad row should stop the table rather than vanish from it.
+            so a bad row stops the table instead of dropping out of the totals unseen.
     """
     lines = pd.DataFrame(
         {

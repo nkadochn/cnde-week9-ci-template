@@ -1,11 +1,11 @@
 """The numbers a person signs off on. Owned by a human; agents do not edit it.
 
 Every expected value in this file was worked out by hand from the twenty rows
-of data/fixture_orders.csv, before anybody ran the code. That is the rule that
-makes the file worth having. The tests in the other files may be written by
-whoever wrote the code, a coding agent included, and a test written from the
-code can share the code's misunderstanding of the task. A number worked out
-from the data and the business rule cannot.
+of data/fixture_orders.csv, before anybody ran the code, so none of them depends
+on the code. The tests in the other files may be written by whoever wrote the
+code, a coding agent included, and a test written from the code can share the
+code's misunderstanding of the task. These numbers come from the data and the
+business rule, so they fail when a misreading in the code moves a number.
 
 So when one of these goes red, change the code, not the number. Change a
 number only when the business rule changed, and say so in the pull request.

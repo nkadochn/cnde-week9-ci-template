@@ -1,8 +1,8 @@
 """Tests for src.transform.
 
 We name every test ``test_<behavior>_when_<condition>``, so when one fails the
-CI log states what broke and nobody has to open this file to find out. That is
-what we get for the extra typing: the log line becomes the bug report.
+CI log states what broke and nobody has to open this file to find out, as in
+``FAILED tests/test_transform.py::TestCleanCountryCode::test_raises_when_input_is_blank``.
 """
 
 import datetime as dt

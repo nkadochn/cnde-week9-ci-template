@@ -1,6 +1,6 @@
 name: ci
 
-# Two triggers, and we overlap them on purpose so that you see it happen.
+# Two triggers, and they overlap.
 # A push to a branch that already has an open pull request fires both, so the
 # Checks tab shows the same job twice. Nothing is wrong. Delete the push
 # trigger and a commit you push before opening the PR runs nothing at all.
@@ -39,9 +39,9 @@ jobs:
         run: ruff check src tests tools
 
       # coverage runs the same pytest and records which lines and branches
-      # the tests executed. Executed is not the same as tested: mutmut
-      # measures that, and we run it locally because it reruns the suite once
-      # per mutant.
+      # the tests executed. A line can execute without any test checking its
+      # result; mutmut measures that, and we run it locally because it reruns
+      # the suite once per mutant.
       - name: Test
         run: coverage run -m pytest -q
 
