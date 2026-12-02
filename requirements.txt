@@ -17,8 +17,8 @@ radon==6.0.1
 # tests import the code as src.transform, and stops before it mutates anything.
 mutmut==2.5.1
 # mutmut 2.5.1 asks for these five with no upper bound, so a new release of any
-# of them could reach this old mutmut untested. We pin the versions that
-# resolved when we last ran mutmut here.
+# of them could reach this old mutmut untested. We pin the versions this
+# repository's tests and mutmut 2.5.1 are known to work with.
 click==8.5.1
 glob2==0.7
 parso==0.8.7

@@ -25,12 +25,12 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: '3.12'
-          # No `cache: pip` here, and that is deliberate. When this template
-          # pinned three packages we ran it three times: 20 s with an empty
-          # cache, 18 s with a populated one, 16 s with the line gone. The list
-          # has grown since, and two packages now arrive as source archives
-          # that pip builds on the runner, so measure it again before you add
-          # the line back.
+          # No `cache: pip` here, and that is deliberate. Saving and restoring
+          # a pip cache costs seconds of its own, and on a short install it can
+          # cost as much as it saves. Two pinned packages are source archives
+          # that pip builds on the runner, and the cache would keep those
+          # builds, so time one run with the line and one without before you
+          # add it.
 
       - name: Install dependencies
         run: pip install -r requirements.txt
